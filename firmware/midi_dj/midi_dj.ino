@@ -4,12 +4,12 @@
 // ---------- Pines ----------
 const uint8_t BTN_PINS[2]  = {2, 4};   // Play CH1, CH2
 const uint8_t LED_PINS[2]  = {3, 5};
-//const uint8_t XFADER_PIN   = 26;       // ADC0
+const uint8_t XFADER_PIN   = 26;       // ADC0
 
 // ---------- Mapa MIDI (canal 1) ----------
 const uint8_t MIDI_CH      = 1;
 const uint8_t NOTE_PLAY[2] = {36, 37}; // CH1 = C2, CH2 = C#2
-//const uint8_t CC_XFADER    = 1;
+const uint8_t CC_XFADER    = 1;
 
 // ---------- Parámetros ----------
 const uint16_t DEBOUNCE_MS = 20;
@@ -45,8 +45,8 @@ void setup() {
     pinMode(LED_PINS[i], OUTPUT);
     digitalWrite(LED_PINS[i], LOW);
   }
-  //analogReadResolution(12);
-  //adcFiltered = analogRead(XFADER_PIN);
+  analogReadResolution(12);
+  adcFiltered = analogRead(XFADER_PIN);
 
   while (!TinyUSBDevice.mounted()) delay(1);
 }
@@ -66,10 +66,10 @@ void loop() {
   }
 
   // ---- Crossfader ----
-  //adcFiltered += ALPHA * (analogRead(XFADER_PIN) - adcFiltered);
-  //uint8_t cc = (uint8_t)(adcFiltered * 127.0f / 4095.0f + 0.5f);
-  //if (cc != lastCC) {
-  //  MIDI.sendControlChange(CC_XFADER, cc, MIDI_CH);
-  //  lastCC = cc;
-  //}
+  adcFiltered += ALPHA * (analogRead(XFADER_PIN) - adcFiltered);
+  uint8_t cc = (uint8_t)(adcFiltered * 127.0f / 4095.0f + 0.5f);
+  if (cc != lastCC) {
+    MIDI.sendControlChange(CC_XFADER, cc, MIDI_CH);
+    lastCC = cc;
+  }
 }
