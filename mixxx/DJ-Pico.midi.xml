@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MixxxControllerPreset mixxxVersion="2.4" schemaVersion="1">
+  <info>
+    <name>DJ Pico Controller</name>
+    <author>Gabrielongo</author>
+    <description>Play CH1/CH2 con LED y crossfader</description>
+  </info>
+  <controller id="DJPico">
+    <scriptfiles>
+      <file filename="DJ-Pico-scripts.js" functionprefix="DJPico"/>
+    </scriptfiles>
+    <controls>
+      <control>
+        <group>[Channel1]</group><key>DJPico.playButton</key>
+        <status>0x90</status><midino>0x24</midino>
+        <options><script-binding/></options>
+      </control>
+      <control>
+        <group>[Channel2]</group><key>DJPico.playButton</key>
+        <status>0x90</status><midino>0x25</midino>
+        <options><script-binding/></options>
+      </control>
+      <control>
+        <group>[Master]</group><key>crossfader</key>
+        <status>0xB0</status><midino>0x01</midino>
+        <options><normal/></options>
+      </control>
+    </controls>
+    <outputs>
+      <output>
+        <group>[Channel1]</group><key>play</key>
+        <status>0x90</status><midino>0x24</midino>
+        <on>0x7F</on><off>0x00</off><minimum>0.5</minimum>
+      </output>
+      <output>
+        <group>[Channel2]</group><key>play</key>
+        <status>0x90</status><midino>0x25</midino>
+        <on>0x7F</on><off>0x00</off><minimum>0.5</minimum>
+      </output>
+    </outputs>
+  </controller>
+</MixxxControllerPreset>
