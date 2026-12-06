@@ -3,39 +3,109 @@
   <info>
     <name>DJ Pico Controller</name>
     <author>Gabrielongo</author>
-    <description>Play CH1/CH2 con LED y crossfader</description>
+    <description>2 decks: Play, Load, Sync, Hot cues 1-2, crossfader</description>
   </info>
   <controller id="DJPico">
     <scriptfiles>
       <file filename="DJ-Pico-scripts.js" functionprefix="DJPico"/>
     </scriptfiles>
     <controls>
+      <!-- ===== DECK 1 (canal MIDI 1 = 0x90) ===== -->
       <control>
         <group>[Channel1]</group><key>DJPico.playButton</key>
-        <status>0x90</status><midino>0x24</midino>
-        <options><script-binding/></options>
+        <status>0x90</status><midino>0x24</midino><options><script-binding/></options>
       </control>
+      <control>
+        <group>[Channel1]</group><key>LoadSelectedTrack</key>
+        <status>0x90</status><midino>0x25</midino><options><normal/></options>
+      </control>
+      <control>
+        <group>[Channel1]</group><key>DJPico.syncButton</key>
+        <status>0x90</status><midino>0x26</midino><options><script-binding/></options>
+      </control>
+      <control>
+        <group>[Channel1]</group><key>hotcue_1_activate</key>
+        <status>0x90</status><midino>0x27</midino><options><normal/></options>
+      </control>
+      <control>
+        <group>[Channel1]</group><key>hotcue_2_activate</key>
+        <status>0x90</status><midino>0x28</midino><options><normal/></options>
+      </control>
+
+      <!-- ===== DECK 2 (canal MIDI 2 = 0x91) ===== -->
       <control>
         <group>[Channel2]</group><key>DJPico.playButton</key>
-        <status>0x90</status><midino>0x25</midino>
-        <options><script-binding/></options>
+        <status>0x91</status><midino>0x24</midino><options><script-binding/></options>
       </control>
       <control>
+        <group>[Channel2]</group><key>LoadSelectedTrack</key>
+        <status>0x91</status><midino>0x25</midino><options><normal/></options>
+      </control>
+      <control>
+        <group>[Channel2]</group><key>DJPico.syncButton</key>
+        <status>0x91</status><midino>0x26</midino><options><script-binding/></options>
+      </control>
+      <control>
+        <group>[Channel2]</group><key>hotcue_1_activate</key>
+        <status>0x91</status><midino>0x27</midino><options><normal/></options>
+      </control>
+      <control>
+        <group>[Channel2]</group><key>hotcue_2_activate</key>
+        <status>0x91</status><midino>0x28</midino><options><normal/></options>
+      </control>
+
+      <!-- ===== Crossfader (canal 1) ===== -->
+      <control>
         <group>[Master]</group><key>crossfader</key>
-        <status>0xB0</status><midino>0x01</midino>
-        <options><normal/></options>
+        <status>0xB0</status><midino>0x01</midino><options><normal/></options>
+      </control>
+      
+      <!-- Encoder de navegación -->
+      <control>
+        <group>[Library]</group><key>DJPico.browseEncoder</key>
+        <status>0xB0</status><midino>0x02</midino><options><script-binding/></options>
+      </control>
+      <control>
+        <group>[Library]</group><key>DJPico.browsePush</key>
+        <status>0x90</status><midino>0x30</midino><options><script-binding/></options>
       </control>
     </controls>
+
     <outputs>
+      <!-- ===== LEDs DECK 1 ===== -->
       <output>
         <group>[Channel1]</group><key>play</key>
-        <status>0x90</status><midino>0x24</midino>
-        <on>0x7F</on><off>0x00</off><minimum>0.5</minimum>
+        <status>0x90</status><midino>0x24</midino><on>0x7F</on><off>0x00</off><minimum>0.5</minimum>
       </output>
       <output>
+        <group>[Channel1]</group><key>sync_enabled</key>
+        <status>0x90</status><midino>0x26</midino><on>0x7F</on><off>0x00</off><minimum>0.5</minimum>
+      </output>
+      <output>
+        <group>[Channel1]</group><key>hotcue_1_enabled</key>
+        <status>0x90</status><midino>0x27</midino><on>0x7F</on><off>0x00</off><minimum>0.5</minimum>
+      </output>
+      <output>
+        <group>[Channel1]</group><key>hotcue_2_enabled</key>
+        <status>0x90</status><midino>0x28</midino><on>0x7F</on><off>0x00</off><minimum>0.5</minimum>
+      </output>
+
+      <!-- ===== LEDs DECK 2 ===== -->
+      <output>
         <group>[Channel2]</group><key>play</key>
-        <status>0x90</status><midino>0x25</midino>
-        <on>0x7F</on><off>0x00</off><minimum>0.5</minimum>
+        <status>0x91</status><midino>0x24</midino><on>0x7F</on><off>0x00</off><minimum>0.5</minimum>
+      </output>
+      <output>
+        <group>[Channel2]</group><key>sync_enabled</key>
+        <status>0x91</status><midino>0x26</midino><on>0x7F</on><off>0x00</off><minimum>0.5</minimum>
+      </output>
+      <output>
+        <group>[Channel2]</group><key>hotcue_1_enabled</key>
+        <status>0x91</status><midino>0x27</midino><on>0x7F</on><off>0x00</off><minimum>0.5</minimum>
+      </output>
+      <output>
+        <group>[Channel2]</group><key>hotcue_2_enabled</key>
+        <status>0x91</status><midino>0x28</midino><on>0x7F</on><off>0x00</off><minimum>0.5</minimum>
       </output>
     </outputs>
   </controller>
